@@ -1,0 +1,219 @@
+:root {
+  color-scheme: light;
+  --latar: #f3f6f5;
+  --permukaan: #ffffff;
+  --teks: #16211f;
+  --teks-kedua: #56625f;
+  --garis: #dfe6e4;
+  --aksen: #00705b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.halaman {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+}
+
+/* ---------- Judul ---------- */
+.kepala h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.kepala p {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  color: var(--teks-kedua);
+  text-wrap: balance;
+}
+
+/* ---------- Filter ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px 0 16px;
+}
+
+.filter label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.filter select {
+  min-width: 128px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #b9c5c2;
+  border-radius: 8px;
+  background: var(--permukaan);
+  color: var(--teks);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+#pilih-negara { min-width: 200px; }
+
+:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+/* ---------- Ringkasan angka ---------- */
+.ringkasan {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px; /* celah ini menjadi garis pemisah antar angka */
+  overflow: hidden;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--garis);
+}
+
+.angka {
+  padding: 18px 20px;
+  background: var(--permukaan);
+}
+
+.angka p { margin: 0; }
+
+.angka .label,
+.angka .catatan {
+  color: var(--teks-kedua);
+  font-size: 0.875rem;
+}
+
+.angka .nilai {
+  margin: 2px 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Kartu chart ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.kartu {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--permukaan);
+}
+
+.kartu.lebar { grid-column: 1 / -1; }
+
+.kartu h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.temuan {
+  margin: 6px 0 16px;
+  max-width: 68ch;
+  color: var(--teks-kedua);
+  font-size: 0.9375rem;
+}
+
+.kanvas { position: relative; }
+.kanvas-line { height: 380px; }
+.kanvas-pie { height: 380px; }
+.kanvas-bar { height: 440px; }
+
+/* ---------- Tabel ---------- */
+details {
+  margin-top: 12px;
+  border-top: 1px solid var(--garis);
+}
+
+summary {
+  padding: 12px 0 4px;
+  color: var(--aksen);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabel {
+  max-height: 320px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--garis);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--permukaan);
+}
+
+tbody th { font-weight: 500; }
+
+/* ---------- Kaki halaman ---------- */
+.kaki {
+  margin-top: 24px;
+  color: var(--teks-kedua);
+  font-size: 0.875rem;
+}
+
+.kaki p { margin: 0 0 6px; max-width: 90ch; }
+.kaki a { color: var(--aksen); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .ringkasan { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 560px) {
+  .halaman { padding: 24px 16px; }
+  .filter label { flex: 1 1 0; min-width: 0; }
+  .filter select, #pilih-negara { min-width: 0; width: 100%; }
+  .kartu { padding: 16px; }
+  .angka { padding: 14px; }
+  .angka .nilai { font-size: 1.375rem; }
+  .kanvas-line { height: 340px; }
+}
